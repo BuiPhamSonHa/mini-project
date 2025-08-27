@@ -1,0 +1,20 @@
+﻿<UserControl
+    x:Class="GEntrance.Control.LiveBox"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:GEntrance.Control"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Loaded="LiveBox_OnLoaded"
+    mc:Ignorable="d">
+    <Grid>
+        <WindowsFormsHost Name="LiveHost">
+            <WindowsFormsHost.Child>
+                <wf:PictureBox />
+            </WindowsFormsHost.Child>
+        </WindowsFormsHost>
+    </Grid>
+</UserControl>

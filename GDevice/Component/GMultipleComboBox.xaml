@@ -1,0 +1,306 @@
+﻿<UserControl
+    x:Class="GDevice.Component.GMultipleComboBox"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    d:DesignHeight="28"
+    d:DesignWidth="215"
+    DataContext="{Binding RelativeSource={RelativeSource Self}}"
+    Loaded="UserControl_Loaded"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Color x:Key="WindowColor">#FFE8EDF9</Color>
+        <Color x:Key="ContentAreaColorLight">#FFC5CBF9</Color>
+        <Color x:Key="ContentAreaColorDark">#FF7381F9</Color>
+
+        <Color x:Key="DisabledControlLightColor">#FFE8EDF9</Color>
+        <Color x:Key="DisabledControlDarkColor">#FFC5CBF9</Color>
+        <Color x:Key="DisabledForegroundColor">#FF888888</Color>
+
+        <Color x:Key="SelectedBackgroundColor">#FFC5CBF9</Color>
+        <Color x:Key="SelectedUnfocusedColor">#FFDDDDDD</Color>
+
+        <Color x:Key="ControlLightColor">White</Color>
+        <Color x:Key="ControlMediumColor">White</Color>
+        <Color x:Key="ControlDarkColor">#FF211AA9</Color>
+
+        <Color x:Key="ControlMouseOverColor">#01904a</Color>
+        <Color x:Key="ControlPressedColor">#01904a</Color>
+
+        <Color x:Key="GlyphColor">#fff</Color>
+        <Color x:Key="GlyphMouseOver">sc#1, 0.004391443, 0.002428215, 0.242281124</Color>
+
+        <!--  Border colors  -->
+        <Color x:Key="BorderLightColor">#FFCCCCCC</Color>
+        <Color x:Key="BorderMediumColor">#FF888888</Color>
+        <Color x:Key="BorderDarkColor">#FF444444</Color>
+
+        <Color x:Key="PressedBorderLightColor">#FF888888</Color>
+        <Color x:Key="PressedBorderDarkColor">#FF444444</Color>
+
+        <Color x:Key="DisabledBorderLightColor">#FFAAAAAA</Color>
+        <Color x:Key="DisabledBorderDarkColor">#FF888888</Color>
+
+        <ControlTemplate x:Key="ComboBoxToggleButton" TargetType="{x:Type ToggleButton}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="20" />
+                </Grid.ColumnDefinitions>
+                <Border
+                    x:Name="Border"
+                    Grid.ColumnSpan="2"
+                    Background="{StaticResource MahApps.Brushes.ThemeBackground}"
+                    BorderBrush="{StaticResource BorderColor}"
+                    BorderThickness="1"
+                    CornerRadius="5" />
+                <Border
+                    Grid.Column="0"
+                    Margin="1"
+                    Background="{StaticResource MahApps.Brushes.ThemeBackground}"
+                    CornerRadius="5" />
+                <Path
+                    x:Name="Arrow"
+                    Grid.Column="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Data="M 0 0 L 4 4 L 8 0 Z">
+                    <Path.Fill>
+                        <SolidColorBrush Color="{DynamicResource ControlPressedColor}" />
+                    </Path.Fill>
+                </Path>
+            </Grid>
+        </ControlTemplate>
+        <ControlTemplate x:Key="ComboBoxTextBox" TargetType="{x:Type TextBox}">
+            <Border
+                x:Name="PART_ContentHost"
+                Background="{TemplateBinding Background}"
+                Focusable="False" />
+        </ControlTemplate>
+    </UserControl.Resources>
+    <Grid>
+        <ComboBox
+            Name="GCombo"
+            Width="{Binding Width}"
+            Height="{Binding Height}"
+            MinWidth="{Binding MinWidth}"
+            MaxWidth="{Binding MaxWidth}"
+            DropDownClosed="GCombo_DropDownClosed"
+            DropDownOpened="GCombo_DropDownOpened"
+            FontSize="14"
+            IsTextSearchEnabled="{Binding IsTextSearchEnabled}"
+            ItemsSource="{Binding FItemsSource, Mode=TwoWay}"
+            MaxDropDownHeight="300"
+            SelectionChanged="GCombo_SelectionChanged"
+            Style="{StaticResource MahApps.Styles.ComboBox}"
+            TextSearch.TextPath="{Binding TextPath}"
+            VirtualizingStackPanel.IsVirtualizing="True"
+            VirtualizingStackPanel.VirtualizationMode="Recycling">
+            <ComboBox.Template>
+                <ControlTemplate TargetType="{x:Type ComboBox}">
+                    <Grid>
+                        <ToggleButton
+                            x:Name="ToggleButton"
+                            Grid.Column="2"
+                            ClickMode="Press"
+                            Cursor="Hand"
+                            Focusable="false"
+                            IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                            Template="{StaticResource ComboBoxToggleButton}" />
+                        <ContentPresenter
+                            x:Name="ContentSite"
+                            Margin="5,3,23,3"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            mah:ControlsHelper.CornerRadius="20"
+                            Content="Chưa chọn"
+                            IsHitTestVisible="False"
+                            ToolTip="{TemplateBinding SelectionBoxItem}" />
+                        <TextBox
+                            x:Name="PART_EditableTextBox"
+                            Margin="5,3,23,5"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            mah:ControlsHelper.CornerRadius="3"
+                            Background="Transparent"
+                            Focusable="True"
+                            IsReadOnly="{TemplateBinding IsReadOnly}"
+                            Style="{x:Null}"
+                            Template="{StaticResource ComboBoxTextBox}"
+                            Visibility="Hidden" />
+                        <Popup
+                            x:Name="Popup"
+                            MinWidth="345"
+                            MaxWidth="{TemplateBinding MaxWidth}"
+                            AllowsTransparency="True"
+                            Focusable="False"
+                            IsOpen="{TemplateBinding IsDropDownOpen}"
+                            Placement="Bottom"
+                            PopupAnimation="Slide">
+                            <Grid
+                                x:Name="DropDown"
+                                MinWidth="{TemplateBinding ActualWidth}"
+                                SnapsToDevicePixels="True">
+                                <Border
+                                    x:Name="DropDownBorder"
+                                    Margin="0,2"
+                                    Background="{StaticResource MahApps.Brushes.ThemeBackground}"
+                                    BorderBrush="{StaticResource MahApps.Brushes.Separator}"
+                                    BorderThickness="1"
+                                    CornerRadius="5" />
+                                <StackPanel>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="35" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox
+                                            x:Name="SearchBox"
+                                            Height="35"
+                                            Margin="5,10"
+                                            VerticalContentAlignment="Center"
+                                            mah:ControlsHelper.CornerRadius="3"
+                                            mah:TextBoxHelper.Watermark="Tìm theo tên kho"
+                                            Focusable="True"
+                                            FocusableChanged="SearchBox_FocusableChanged"
+                                            FontSize="14"
+                                            Keyboard.LostKeyboardFocus="SearchBox_LostKeyboardFocus"
+                                            Loaded="SearchBox_Loaded"
+                                            Style="{StaticResource MahApps.Styles.TextBox}"
+                                            TextChanged="SearchBox_TextChanged" />
+                                        <Button
+                                            Name="ClearSearchBox"
+                                            Grid.Column="1"
+                                            Height="35"
+                                            Margin="0,0,5,0"
+                                            Padding="5,5"
+                                            Click="ClearSearchBox_Click"
+                                            Style="{StaticResource FlatButton}"
+                                            ToolTip="Xóa tìm kiếm">
+                                            <iconPacks:PackIconMaterialDesign Kind="Close" />
+                                        </Button>
+                                    </Grid>
+                                    <StackPanel>
+                                        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                            <Label VerticalAlignment="Center">Đã chọn</Label>
+                                            <Button
+                                                Name="ClearAllSelected"
+                                                Grid.Column="1"
+                                                Margin="5,5"
+                                                Click="ClearAllSelected_Click">
+                                                Xóa tất cả lựa chọn
+                                            </Button>
+                                        </StackPanel>
+                                        <ItemsControl
+                                            x:Name="SelectedItemsControl"
+                                            Margin="5,5"
+                                            HorizontalAlignment="Left">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel MaxWidth="330" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border
+                                                            Margin="0,0,5,5"
+                                                            BorderBrush="#01904a"
+                                                            BorderThickness="1"
+                                                            CornerRadius="3">
+                                                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                                                <TextBlock
+                                                                    Margin="5,0,0,0"
+                                                                    VerticalAlignment="Center"
+                                                                    FontSize="12"
+                                                                    Text="{Binding}" />
+                                                                <Button
+                                                                    x:Name="RemoveSelectedItem"
+                                                                    Width="25"
+                                                                    Height="25"
+                                                                    Margin="5,0"
+                                                                    Click="RemoveSelectedItem_Click"
+                                                                    Style="{StaticResource FlatButton}">
+                                                                    <iconPacks:PackIconMaterialDesign
+                                                                        Width="10"
+                                                                        Height="10"
+                                                                        Foreground="{StaticResource DangerColor}"
+                                                                        Kind="Close" />
+                                                                </Button>
+                                                            </StackPanel>
+
+                                                        </Border>
+                                                    </StackPanel>
+
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                    <ScrollViewer
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                        Margin="5,0,5,10"
+                                        CanContentScroll="True"
+                                        SnapsToDevicePixels="True">
+                                        <VirtualizingStackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Grid>
+                        </Popup>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="MouseOver" />
+                                <VisualState x:Name="Disabled">
+                                    <Storyboard>
+                                        <ColorAnimationUsingKeyFrames Storyboard.TargetName="PART_EditableTextBox" Storyboard.TargetProperty="(TextElement.Foreground).                                                 (SolidColorBrush.Color)">
+                                            <EasingColorKeyFrame KeyTime="0" Value="{StaticResource DisabledForegroundColor}" />
+                                        </ColorAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                            <VisualStateGroup x:Name="EditStates">
+                                <VisualState x:Name="Editable">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_EditableTextBox" Storyboard.TargetProperty="(UIElement.Visibility)">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Visible}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentSite" Storyboard.TargetProperty="(UIElement.Visibility)">
+                                            <DiscreteObjectKeyFrame KeyTime="0" Value="{x:Static Visibility.Hidden}" />
+                                        </ObjectAnimationUsingKeyFrames>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Uneditable" />
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </ComboBox.Template>
+            <ComboBox.ItemContainerStyle>
+                <Style BasedOn="{StaticResource MahApps.Styles.ComboBoxItem}" TargetType="ComboBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                    <Setter Property="mah:ItemHelper.SelectedBackgroundBrush" Value="{DynamicResource MahApps.Brushes.Accent2}" />
+                    <Setter Property="mah:ItemHelper.ActiveSelectionBackgroundBrush" Value="Transparent" />
+                    <Setter Property="mah:ItemHelper.HoverSelectedBackgroundBrush" Value="{DynamicResource MahApps.Brushes.Accent3}" />
+                </Style>
+            </ComboBox.ItemContainerStyle>
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <CheckBox
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch"
+                        mah:ControlsHelper.CornerRadius="3"
+                        Checked="CheckBox_Checked"
+                        Content="{Binding Label}"
+                        IsChecked="{Binding IsSelected}"
+                        Style="{StaticResource MahApps.Styles.CheckBox}"
+                        Unchecked="CheckBox_Unchecked" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+    </Grid>
+</UserControl>

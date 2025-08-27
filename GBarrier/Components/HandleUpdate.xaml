@@ -1,0 +1,60 @@
+﻿<Window x:Class="GBarrier.Components.HandleUpdate"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GBarrier.Components" xmlns:iconPacks="clr-namespace:MahApps.Metro.IconPacks;assembly=MahApps.Metro.IconPacks.FontAwesome"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="HandleUpdate" Height="450" Width="800">
+    <Grid
+            x:Name="CheckUpdateContainer"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="#f5f5f5"
+            Cursor="No"
+            Opacity="0.8"
+            Visibility="Collapsed">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <iconPacks:PackIconFontAwesome
+                    Width="50"
+                    Height="50"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground = "#069255"
+                    Kind="DownloadSolid" />
+            <TextBlock
+                    Name="UpdateInfoTxt"
+                    Margin="0,20"
+                    HorizontalAlignment="Center"
+                    FontSize="16"
+                    Text="Ứng dụng GHTK Barrier đã có phiên bản mới.Vui lòng cập nhật để sử dụng tính năng mới nhất" />
+            <Button
+                    x:Name="UpdateApplicationNowBtn"
+                    Padding="0,5"
+                    Click="UpdateApplicationNowBtn_OnClick"
+                    FontSize="18" Background="{DynamicResource MahApps.Brushes.WindowTitle}" Foreground="{DynamicResource {x:Static SystemColors.ActiveCaptionTextBrushKey}}">
+                <Button.BorderBrush>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="Black" Offset="0"/>
+                        <GradientStop Color="#FFC21C1C" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.BorderBrush>
+                <StackPanel Orientation="Horizontal">
+                    <iconPacks:PackIconFontAwesome
+                            Name="UpdateBtnIcon"
+                            Width="14"
+                            Height="14"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Kind="SpinnerSolid"
+                            Visibility="Visible" />
+                    <TextBlock
+                            Margin="5,0,0,0"
+                            VerticalAlignment="Center"
+                            Text="Cập nhật ngay" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{82BAC16D-7A4B-4D5C-A2EA-03B38CE0FD1B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>GDevice.Common</RootNamespace>
+    <AssemblyName>GDevice.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MahApps.Metro.IconPacks.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=0c0d510f9915137a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MahApps.Metro.IconPacks.MaterialDesign.4.8.0\lib\net46\MahApps.Metro.IconPacks.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MahApps.Metro.IconPacks.MaterialDesign, Version=4.0.0.0, Culture=neutral, PublicKeyToken=0c0d510f9915137a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MahApps.Metro.IconPacks.MaterialDesign.4.8.0\lib\net46\MahApps.Metro.IconPacks.MaterialDesign.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="RestSharp, Version=106.12.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.12.0\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessModel\BaseResponse.cs" />
+    <Compile Include="BusinessModel\CheckSn.cs" />
+    <Compile Include="BusinessModel\LogActionRequest.cs" />
+    <Compile Include="BusinessModel\ChangeChannelTitleRequest.cs" />
+    <Compile Include="BusinessModel\Channel.cs" />
+    <Compile Include="BusinessModel\DeviceInfo.cs" />
+    <Compile Include="BusinessModel\DownloadItem.cs" />
+    <Compile Include="BusinessModel\LiveBoxInfo.cs" />
+    <Compile Include="BusinessModel\OAuthModel.cs" />
+    <Compile Include="BusinessModel\PlaybackBoxInfo.cs" />
+    <Compile Include="BusinessModel\StaticProvinceModel.cs" />
+    <Compile Include="BusinessModel\StaticStationDataModel.cs" />
+    <Compile Include="BusinessModel\StationModel.cs" />
+    <Compile Include="BusinessModel\TruckStation.cs" />
+    <Compile Include="BusinessModel\Station.cs" />
+    <Compile Include="BusinessModel\TruckStompBody.cs" />
+    <Compile Include="BusinessModel\TruckDownloadStompMessageQueue.cs" />
+    <Compile Include="BusinessModel\TruckStompQueryMessage.cs" />
+    <Compile Include="BusinessModel\TruckStompMessage.cs" />
+    <Compile Include="BusinessModel\TruckStompMessageQueue.cs" />
+    <Compile Include="BusinessModel\UserLayout.cs" />
+    <Compile Include="BusinessModel\UserModel.cs" />
+    <Compile Include="BusinessModel\VideoTime.cs" />
+    <Compile Include="Dto\ChannelDto.cs" />
+    <Compile Include="Dto\CreateIncidentDto.cs" />
+    <Compile Include="Dto\AppVersionDto.cs" />
+    <Compile Include="Dto\DvrDto.cs" />
+    <Compile Include="Dto\DvrLockingByTimeCheckDto.cs" />
+    <Compile Include="Dto\DvrLockingCheckDto.cs" />
+    <Compile Include="Dto\ExtendDataDto.cs" />
+    <Compile Include="Dto\IncidentDto.cs" />
+    <Compile Include="Dto\NewFeature.cs" />
+    <Compile Include="Dto\StationAreaTagDto.cs" />
+    <Compile Include="Dto\StationDto.cs" />
+    <Compile Include="Dto\ProvinceDto.cs" />
+    <Compile Include="Dto\TruckCameraDto.cs" />
+    <Compile Include="Dto\StreamaxUrlDto.cs" />
+    <Compile Include="Dto\TruckOpenStreamDto.cs" />
+    <Compile Include="Dto\TruckOpenPortDto.cs" />
+    <Compile Include="Dto\TruckAuthDto.cs" />
+    <Compile Include="Dto\VideoTimeDto.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UIModel\AreaModel.cs" />
+    <Compile Include="UIModel\CameraModel.cs" />
+    <Compile Include="UIModel\GreenBoxModel.cs" />
+    <Compile Include="UIModel\BookMarkModel.cs" />
+    <Compile Include="UIModel\GreenBoxStationModel.cs" />
+    <Compile Include="UIModel\ChannelModel.cs" />
+    <Compile Include="UIModel\DvrContextMenuModel.cs" />
+    <Compile Include="UIModel\DvrModel.cs" />
+    <Compile Include="UIModel\IncidentTicket.cs" />
+    <Compile Include="UIModel\Truck.cs" />
+    <Compile Include="UIModel\TruckCameraModel.cs" />
+    <Compile Include="UIModel\OrderModel.cs" />
+    <Compile Include="UIModel\BagOrderPackageModel.cs" />
+    <Compile Include="UIModel\OrderPackageModel.cs" />
+    <Compile Include="UIModel\BagOrderStationModel.cs" />
+    <Compile Include="UIModel\OrderVideoModel .cs" />
+    <Compile Include="UIModel\OrderStationModel.cs" />
+    <Compile Include="UIModel\ProvinceModel.cs" />
+    <Compile Include="UIModel\StationModel.cs" />
+    <Compile Include="UIModel\TabContent.cs" />
+    <Compile Include="Utils\Constants.cs" />
+    <Compile Include="Utils\Helpers.cs" />
+    <Compile Include="Utils\ObservableCollectionEx.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetSDKCS\NetSDKCS.csproj">
+      <Project>{FED4ADF6-8A73-41BB-9E4B-579F1FADB0E1}</Project>
+      <Name>NetSDKCS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

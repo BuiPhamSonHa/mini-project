@@ -1,0 +1,906 @@
+﻿<UserControl
+    x:Class="GDevice.Page.LiveStreamPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Components="clr-namespace:GDevice.Component"
+    xmlns:converters="clr-namespace:GDevice.Converter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uimodel="clr-namespace:GDevice.Common.UIModel;assembly=GDevice.Common"
+    xmlns:viewModel="clr-namespace:GDevice.ViewModel"
+    d:DesignHeight="768"
+    d:DesignWidth="1366"
+    DataContext="{Binding RelativeSource={RelativeSource Self}}"
+    Loaded="UserControl_Loaded"
+    Unloaded="UserControl_Unloaded"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <converters:DvrStatusConverter
+            x:Key="DvrStatusConverter"
+            InActive="DarkSlateGray"
+            Offline="#b5b5c3"
+            Online="#0ecb81" />
+        <converters:ChannelAreaTagConverter x:Key="ChannelAreaTagConverter" />
+        <converters:ChannelAreaTagVisibilityConverter x:Key="ChannelAreaTagVisibilityConverter" />
+    </UserControl.Resources>
+    <Grid x:Name="LiveScreen">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="420" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid
+            x:Name="LiveScreenSearch"
+            Grid.Column="0"
+            Margin="0,0,0,5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="50" />
+                <RowDefinition Height="100" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Margin="5,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                    <Button
+                        x:Name="GoFullScreenButton"
+                        Margin="0,0,5,0"
+                        Click="GoFullScreenButton_Click"
+                        ToolTip="Xem toàn màn hình">
+                        <iconPacks:PackIconFontAwesome Kind="ArrowsAltSolid" />
+                    </Button>
+                    <Label Margin="5,0,5,0" VerticalContentAlignment="Center">Bố cục:</Label>
+                    <ComboBox
+                        Name="LayoutSetting"
+                        Width="90"
+                        Margin="5,0,5,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        mah:ControlsHelper.CornerRadius="3"
+                        SelectedIndex="0"
+                        SelectionChanged="LayoutSetting_SelectedIndexChanged"
+                        Style="{StaticResource MahApps.Styles.ComboBox}"
+                        ToolTip="Chọn bố cục">
+                        <ComboBoxItem>3x3</ComboBoxItem>
+                        <ComboBoxItem>4x4</ComboBoxItem>
+                        <ComboBoxItem>6x6</ComboBoxItem>
+                        <ComboBoxItem>8x8</ComboBoxItem>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Label
+                        Margin="5,0,5,0"
+                        VerticalContentAlignment="Center"
+                        ToolTip="Chọn chất lượng thấp cho thiết bị cấu hình thấp">
+                        Chất lượng:
+                    </Label>
+                    <ComboBox
+                        Name="SelectStreamTypeCbBox"
+                        Width="98"
+                        Margin="5,0,0,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        mah:ControlsHelper.CornerRadius="3"
+                        SelectedIndex="1"
+                        SelectionChanged="SelectStreamTypeCbBox_SelectionChanged"
+                        Style="{StaticResource MahApps.Styles.ComboBox}"
+                        ToolTip="Chọn chất lượng thấp cho thiết bị cấu hình thấp">
+                        <ComboBoxItem ToolTip="Video có độ phân giải tiêu chuẩn 1280x720">Cao</ComboBoxItem>
+                        <ComboBoxItem ToolTip="Video có độ phân giải thấp">Thấp</ComboBoxItem>
+                    </ComboBox>
+                </StackPanel>
+
+
+                <!--<Button x:Name="ZoomButton" Click="ZoomButton_Click">Test zoom</Button>
+                            <Button x:Name="ZoomOutButton" Click="ZoomOutButton_Click">Test zoom out</Button>-->
+            </Grid>
+            <Grid Grid.Row="1" Margin="5,5,5,5">
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="70" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label
+                        Width="70"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Content="Kho"
+                        FontSize="14" />
+                    <Components:GMultipleComboBox
+                        x:Name="SelectStation"
+                        Grid.Column="1"
+                        Height="40"
+                        FlowDirection="LeftToRight"
+                        OnCheckedChange="SelectStation_OnOnCheckedChange"
+                        OnPopupClosed="SelectStation_OnPopupClosed" />
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="70" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label
+                        Grid.Row="0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Content="Tên Cam"
+                        FontSize="14" />
+                    <TextBox
+                        x:Name="CamNameTextBox"
+                        Grid.Column="1"
+                        Height="40"
+                        Padding="5,10"
+                        VerticalAlignment="Center"
+                        mah:ControlsHelper.CornerRadius="3"
+                        mah:TextBoxHelper.ClearTextButton="True"
+                        mah:TextBoxHelper.Watermark="Tìm cam trong kho"
+                        BorderBrush="{StaticResource BorderColor}"
+                        FontSize="14"
+                        Style="{StaticResource MahApps.Styles.TextBox}"
+                        TextChanged="CamNameTextBox_TextChanged" />
+                </Grid>
+
+            </Grid>
+            <Border
+                Grid.Row="2"
+                Margin="5,0,5,0"
+                Background="{StaticResource MahApps.Brushes.ThemeBackground}"
+                BorderBrush="{StaticResource BorderColor}"
+                BorderThickness="1"
+                CornerRadius="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="50" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="5,5">
+                        <StackPanel
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                            <RadioButton
+                                Margin="5,0,0,0"
+                                Checked="TabRadioButton_Checked"
+                                FontSize="14"
+                                IsChecked="True">
+                                Tất cả Camera
+                            </RadioButton>
+                            <RadioButton
+                                Margin="10,0"
+                                Checked="TabRadioButton_Checked"
+                                FontSize="14">
+                                Hành chính
+                            </RadioButton>
+                            <RadioButton Checked="TabRadioButton_Checked" FontSize="14">
+                                Thanh tra
+                            </RadioButton>
+
+                        </StackPanel>
+                        <StackPanel
+                            Margin="5,0"
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal">
+                            <Button
+                                x:Name="CollapseButton"
+                                Width="25"
+                                Height="25"
+                                Padding="0,0"
+                                VerticalAlignment="Center"
+                                Click="CollapseButton_Click"
+                                ToolTip="Thu gọn">
+                                <iconPacks:PackIconFontAwesome Kind="MinusSolid" />
+                            </Button>
+                            <Button
+                                x:Name="ExpandButton"
+                                Width="25"
+                                Height="25"
+                                Margin="5,0,0,0"
+                                Padding="0,0"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Click="ExpandButton_Click"
+                                ToolTip="Mở rộng"
+                                Visibility="Collapsed">
+                                <iconPacks:PackIconFontAwesome
+                                    Width="10"
+                                    Height="10"
+                                    Kind="PlusSolid" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <TreeView
+                            x:Name="ListDvrTreeView"
+                            BorderThickness="0"
+                            Cursor="Arrow"
+                            ItemsSource="{Binding AllProvinceTreeModels}">
+                            <TreeView.Resources>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:ProvinceTreeModel}" ItemsSource="{Binding Stations}">
+                                    <StackPanel Cursor="Hand" Orientation="Horizontal">
+
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding ProvinceName}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" [ " />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding NoOfStation}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" kho ]" />
+
+
+                                    </StackPanel>
+                                </HierarchicalDataTemplate>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:StationTreeModel}" ItemsSource="{Binding Dvrs}">
+                                    <StackPanel Cursor="Hand" Orientation="Horizontal">
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding StationName}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" [ " />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding NoOfDvr}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" đầu thu ]" />
+                                        <Button
+                                            Background="Transparent"
+                                            Click="ShowTagModal_OnClick"
+                                            Style="{StaticResource FlatButton}"
+                                            ToolTip="Quản lý thẻ trong kho">
+                                            <iconPacks:PackIconMaterialDesign
+                                                Width="12"
+                                                Height="12"
+                                                Margin="5,2,5,0"
+                                                VerticalAlignment="Center"
+                                                Foreground="{StaticResource PrimaryColor}"
+                                                Kind="Label" />
+                                        </Button>
+                                    </StackPanel>
+                                </HierarchicalDataTemplate>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:DvrTreeModel}" ItemsSource="{Binding Channels}">
+                                    <ContentControl MouseDoubleClick="TreeViewItemEx_MouseDoubleClick">
+                                        <StackPanel
+                                            Cursor="Hand"
+                                            Orientation="Horizontal"
+                                            ToolTip="Nhấn đúp chuột để xem tất cả ">
+                                            <iconPacks:PackIconUnicons
+                                                Width="15"
+                                                Height="15"
+                                                Margin="0,0,4,1"
+                                                VerticalAlignment="Center"
+                                                Cursor="Arrow"
+                                                Foreground="{Binding Status, Converter={StaticResource DvrStatusConverter}}"
+                                                Kind="WifiRouter"
+                                                ToolTip="Đầu thu" />
+                                            <TextBlock Foreground="{Binding ChannelNameForeGround}" Text="{Binding DvrName}" />
+                                            <Button
+                                                Width="22"
+                                                Height="20"
+                                                Margin="2,0,0,0"
+                                                Click="LockFlagBtn_OnClick"
+                                                Style="{StaticResource GFlatButton}"
+                                                ToolTip="{Binding LockTooltip}">
+                                                <iconPacks:PackIconMaterialDesign
+                                                    Width="14"
+                                                    Height="14"
+                                                    Foreground="{Binding IsLockForeground}"
+                                                    Kind="{Binding IsLockKind}" />
+                                            </Button>
+                                        </StackPanel>
+                                    </ContentControl>
+                                </HierarchicalDataTemplate>
+                                <DataTemplate DataType="{x:Type uimodel:ChannelTreeModel}">
+                                    <StackPanel
+                                        Margin="0,1"
+                                        VerticalAlignment="Center"
+                                        Cursor="Hand"
+                                        Orientation="Horizontal">
+                                        <CheckBox
+                                            mah:CheckBoxHelper.CheckSize="16"
+                                            Checked="HandleChannelCheckBoxEx_Checked"
+                                            IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                            IsEnabled="{Binding IsEnable, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                            ToolTip="Xem"
+                                            Unchecked="HandleChannelCheckBoxEx_Unchecked" />
+                                        <Button
+                                            x:Name="SelectChannelBtn"
+                                            Margin="0,0,0,1"
+                                            Padding="0,0"
+                                            Click="SelectChannelBtn_OnClick"
+                                            Style="{StaticResource FlatTransparentButton}"
+                                            ToolTip="Cấu hình camera">
+                                            <iconPacks:PackIconMaterialDesign
+                                                Width="12"
+                                                Height="12"
+                                                Margin="0,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Kind="Settings" />
+                                            <Button.ContextMenu>
+                                                <ContextMenu />
+                                            </Button.ContextMenu>
+                                        </Button>
+                                        <iconPacks:PackIconFontAwesome
+                                            x:Name="rect"
+                                            Width="14"
+                                            Height="14"
+                                            Margin="2,1,5,0"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="{Binding LiveStatus}"
+                                            Kind="{Binding CameraStatus}"
+                                            Opacity="0.8"
+                                            ToolTip="{Binding Description}" />
+                                        <TextBlock
+                                            Margin="0,0,5,0"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="{Binding ChannelNameForeGround}"
+                                            Text="{Binding ChannelName}" />
+                                        <iconPacks:PackIconFontAwesome
+                                            Width="13"
+                                            Height="13"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="#F79B57"
+                                            Kind="BuildingSolid"
+                                            ToolTip="Camera hành chính"
+                                            Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <iconPacks:PackIconFontAwesome
+                                            Width="14"
+                                            Height="14"
+                                            Margin="2,0,0,1"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="#F79B57"
+                                            Kind="UserShieldSolid"
+                                            ToolTip="Camera thanh tra"
+                                            Visibility="{Binding IsInspector, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <Border
+                                            Margin="5,0"
+                                            Background="{StaticResource PrimaryColor}"
+                                            CornerRadius="5"
+                                            MouseLeftButtonDown="ChannelEditTag_OnMouseLeftButtonDown"
+                                            Visibility="{Binding StationAreaTagChannelDto, Converter={StaticResource ChannelAreaTagVisibilityConverter}}">
+                                            <TextBlock
+                                                Margin="2,1"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Foreground="White"
+                                                Text="{Binding StationAreaTagChannelDto, Converter={StaticResource ChannelAreaTagConverter}}" />
+                                        </Border>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </TreeView.Resources>
+                            <TreeView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource MahApps.Styles.TreeViewItem}" TargetType="{x:Type TreeViewItem}">
+                                    <Setter Property="FontSize" Value="13" />
+                                    <Setter Property="Margin" Value="0,0,0,0" />
+                                    <Setter Property="Padding" Value="2,0,2,0" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="IsTabStop" Value="{Binding IsTabStop, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="Visibility" Value="{Binding IsVisible, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <EventSetter Event="Expanded" Handler="LiveTreeViewItem_OnExpanded" />
+                                </Style>
+                            </TreeView.ItemContainerStyle>
+                        </TreeView>
+                        <TreeView
+                            x:Name="ListAdminDvrTreeView"
+                            BorderThickness="0"
+                            Cursor="Arrow"
+                            ItemsSource="{Binding AdminProvinceTreeModels}"
+                            Visibility="Collapsed">
+                            <TreeView.Resources>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:ProvinceTreeModel}" ItemsSource="{Binding Stations}">
+                                    <StackPanel Cursor="Hand" Orientation="Horizontal">
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding ProvinceName}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" [ " />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding NoOfStation}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" kho ]" />
+                                    </StackPanel>
+                                </HierarchicalDataTemplate>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:StationTreeModel}" ItemsSource="{Binding Dvrs}">
+                                    <StackPanel Cursor="Hand" Orientation="Horizontal">
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding StationName}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" [ " />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding NoOfDvr}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" đầu thu ]" />
+                                    </StackPanel>
+                                </HierarchicalDataTemplate>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:DvrTreeModel}" ItemsSource="{Binding Channels}">
+                                    <ContentControl MouseDoubleClick="TreeViewItemEx_MouseDoubleClick">
+                                        <StackPanel
+                                            Cursor="Hand"
+                                            Orientation="Horizontal"
+                                            ToolTip="Nhấn đúp chuột để xem tất cả">
+                                            <iconPacks:PackIconUnicons
+                                                Width="15"
+                                                Height="15"
+                                                Margin="0,0,4,1"
+                                                VerticalAlignment="Center"
+                                                Cursor="Arrow"
+                                                Foreground="{Binding Status, Converter={StaticResource DvrStatusConverter}}"
+                                                Kind="WifiRouter"
+                                                ToolTip="Đầu thu" />
+                                            <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding DvrName}" />
+                                        </StackPanel>
+                                    </ContentControl>
+                                </HierarchicalDataTemplate>
+                                <DataTemplate DataType="{x:Type uimodel:ChannelTreeModel}">
+                                    <StackPanel
+                                        Margin="0,1"
+                                        VerticalAlignment="Center"
+                                        Cursor="Hand"
+                                        Orientation="Horizontal">
+                                        <CheckBox
+                                            mah:CheckBoxHelper.CheckSize="16"
+                                            Checked="HandleChannelCheckBoxEx_Checked"
+                                            IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                            IsEnabled="{Binding IsEnable, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                            ToolTip="Xem"
+                                            Unchecked="HandleChannelCheckBoxEx_Unchecked" />
+                                        <Button
+                                            x:Name="SelectChannelBtn"
+                                            Margin="0,0,0,1"
+                                            Padding="0,0"
+                                            Click="SelectChannelBtn_OnClick"
+                                            Style="{StaticResource FlatButton}"
+                                            ToolTip="Cấu hình camera">
+                                            <iconPacks:PackIconMaterialDesign
+                                                Width="12"
+                                                Height="12"
+                                                Margin="0,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Kind="Settings" />
+                                            <Button.ContextMenu>
+                                                <ContextMenu />
+                                            </Button.ContextMenu>
+                                        </Button>
+                                        <iconPacks:PackIconFontAwesome
+                                            x:Name="rect"
+                                            Width="14"
+                                            Height="14"
+                                            Margin="2,1,5,0"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="{Binding LiveStatus}"
+                                            Kind="{Binding CameraStatus}"
+                                            Opacity="0.8"
+                                            ToolTip="{Binding Description}" />
+                                        <TextBlock
+                                            Margin="0,0,5,0"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="{StaticResource MahApps.Brushes.Text}"
+                                            Text="{Binding ChannelName}" />
+                                        <iconPacks:PackIconFontAwesome
+                                            Width="13"
+                                            Height="13"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="#F79B57"
+                                            Kind="BuildingSolid"
+                                            ToolTip="Camera hành chính"
+                                            Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <iconPacks:PackIconFontAwesome
+                                            Width="14"
+                                            Height="14"
+                                            Margin="2,0,0,1"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="#F79B57"
+                                            Kind="UserShieldSolid"
+                                            ToolTip="Camera thanh tra"
+                                            Visibility="{Binding IsInspector, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </TreeView.Resources>
+                            <TreeView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource MahApps.Styles.TreeViewItem}" TargetType="{x:Type TreeViewItem}">
+                                    <Setter Property="FontSize" Value="13" />
+                                    <Setter Property="Margin" Value="0,0,0,0" />
+                                    <Setter Property="Padding" Value="2,0,2,0" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="IsTabStop" Value="{Binding IsTabStop, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="Visibility" Value="{Binding IsVisible, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <EventSetter Event="Expanded" Handler="LiveTreeViewItem_OnExpanded" />
+                                </Style>
+                            </TreeView.ItemContainerStyle>
+                        </TreeView>
+                        <TreeView
+                            x:Name="ListInspectorDvrTreeView"
+                            BorderThickness="0"
+                            Cursor="Arrow"
+                            ItemsSource="{Binding InspectorProvinceTreeModels}"
+                            Visibility="Collapsed">
+                            <TreeView.Resources>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:ProvinceTreeModel}" ItemsSource="{Binding Stations}">
+                                    <StackPanel Cursor="Hand" Orientation="Horizontal">
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding ProvinceName}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" [ " />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding NoOfStation}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" kho ]" />
+                                    </StackPanel>
+                                </HierarchicalDataTemplate>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:StationTreeModel}" ItemsSource="{Binding Dvrs}">
+                                    <StackPanel Cursor="Hand" Orientation="Horizontal">
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding StationName}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" [ " />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding NoOfDvr}" />
+                                        <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text=" đầu thu ]" />
+                                    </StackPanel>
+                                </HierarchicalDataTemplate>
+                                <HierarchicalDataTemplate DataType="{x:Type uimodel:DvrTreeModel}" ItemsSource="{Binding Channels}">
+                                    <ContentControl MouseDoubleClick="TreeViewItemEx_MouseDoubleClick">
+                                        <StackPanel
+                                            Cursor="Hand"
+                                            Orientation="Horizontal"
+                                            ToolTip="Nhấn đúp chuột để xem tất cả">
+                                            <iconPacks:PackIconUnicons
+                                                Width="15"
+                                                Height="15"
+                                                Margin="0,0,4,1"
+                                                VerticalAlignment="Center"
+                                                Cursor="Arrow"
+                                                Foreground="{Binding Status, Converter={StaticResource DvrStatusConverter}}"
+                                                Kind="WifiRouter"
+                                                ToolTip="Đầu thu" />
+                                            <TextBlock Foreground="{StaticResource MahApps.Brushes.Text}" Text="{Binding DvrName}" />
+                                        </StackPanel>
+                                    </ContentControl>
+                                </HierarchicalDataTemplate>
+                                <DataTemplate DataType="{x:Type uimodel:ChannelTreeModel}">
+                                    <StackPanel
+                                        Margin="0,1"
+                                        VerticalAlignment="Center"
+                                        Cursor="Hand"
+                                        Orientation="Horizontal">
+                                        <CheckBox
+                                            mah:CheckBoxHelper.CheckSize="16"
+                                            Checked="HandleChannelCheckBoxEx_Checked"
+                                            IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                            IsEnabled="{Binding IsEnable, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                            ToolTip="Xem"
+                                            Unchecked="HandleChannelCheckBoxEx_Unchecked" />
+                                        <Button
+                                            x:Name="SelectChannelBtn"
+                                            Margin="0,0,0,1"
+                                            Padding="0,0"
+                                            Click="SelectChannelBtn_OnClick"
+                                            Style="{StaticResource FlatButton}"
+                                            ToolTip="Cấu hình camera">
+                                            <iconPacks:PackIconMaterialDesign
+                                                Width="12"
+                                                Height="12"
+                                                Margin="0,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Kind="Settings" />
+                                            <Button.ContextMenu>
+                                                <ContextMenu />
+                                            </Button.ContextMenu>
+                                        </Button>
+                                        <iconPacks:PackIconFontAwesome
+                                            x:Name="rect"
+                                            Width="14"
+                                            Height="14"
+                                            Margin="2,1,5,0"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="{Binding LiveStatus}"
+                                            Kind="{Binding CameraStatus}"
+                                            Opacity="0.8"
+                                            ToolTip="{Binding Description}" />
+                                        <TextBlock
+                                            Margin="0,0,5,0"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="{StaticResource MahApps.Brushes.Text}"
+                                            Text="{Binding ChannelName}" />
+                                        <iconPacks:PackIconFontAwesome
+                                            Width="13"
+                                            Height="13"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="#F79B57"
+                                            Kind="BuildingSolid"
+                                            ToolTip="Camera hành chính"
+                                            Visibility="{Binding IsAdmin, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <iconPacks:PackIconFontAwesome
+                                            Width="14"
+                                            Height="14"
+                                            Margin="2,0,0,1"
+                                            VerticalAlignment="Center"
+                                            Cursor="Arrow"
+                                            Foreground="#F79B57"
+                                            Kind="UserShieldSolid"
+                                            ToolTip="Camera thanh tra"
+                                            Visibility="{Binding IsInspector, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </TreeView.Resources>
+                            <TreeView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource MahApps.Styles.TreeViewItem}" TargetType="{x:Type TreeViewItem}">
+                                    <Setter Property="FontSize" Value="13" />
+                                    <Setter Property="Margin" Value="0,0,0,0" />
+                                    <Setter Property="Padding" Value="2,0,2,0" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                                    <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="IsTabStop" Value="{Binding IsTabStop, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Setter Property="Visibility" Value="{Binding IsVisible, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <EventSetter Event="Expanded" Handler="LiveTreeViewItem_OnExpanded" />
+                                </Style>
+                            </TreeView.ItemContainerStyle>
+                        </TreeView>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Grid
+                x:Name="LoadingDvr"
+                Grid.Row="2"
+                Width="390"
+                Margin="5,40,0,0"
+                HorizontalAlignment="Stretch"
+                Background="#f5f5f5"
+                Cursor="No"
+                Opacity="0.8"
+                Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center">
+                    <iconPacks:PackIconMaterialDesign
+                        Width="20"
+                        Height="20"
+                        Margin="0,0,5,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="#0ecb81"
+                        Kind="DataUsage"
+                        Spin="True"
+                        SpinDuration="2" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="16"
+                        Text="Đang lấy dữ liệu..." />
+                </StackPanel>
+            </Grid>
+            <Grid
+                x:Name="NoData"
+                Grid.Row="2"
+                Width="390"
+                Margin="0,40,0,28"
+                HorizontalAlignment="Stretch"
+                Opacity="0.8"
+                Visibility="Collapsed">
+                <StackPanel VerticalAlignment="Center">
+                    <iconPacks:PackIconFontAwesome
+                        Width="20"
+                        Height="20"
+                        Margin="0,0,5,0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Foreground="#0ecb81"
+                        Kind="SearchSolid" />
+                    <TextBlock HorizontalAlignment="Center" Text="Không tìm thấy đầu thu" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <Border
+            Grid.Column="1"
+            Margin="5,5,10,5"
+            BorderBrush="{StaticResource MahApps.Brushes.Separator}"
+            BorderThickness="1">
+            <Grid>
+                <Grid x:Name="ScreenPanel" Background="{StaticResource VideoBoxBackground}" />
+                <Grid
+                    x:Name="FullScreenPanel"
+                    Background="{StaticResource VideoBoxBackground}"
+                    Visibility="Collapsed" />
+            </Grid>
+        </Border>
+        <Grid Grid.Column="0" Visibility="{Binding IsShowAreaStationTag, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid
+                Background="Black"
+                MouseLeftButtonDown="AreaStationTagModalBackDrop_OnMouseLeftButtonDown"
+                Opacity="0.15" />
+            <Border
+                Height="400"
+                VerticalAlignment="Top"
+                Background="White"
+                CornerRadius="0,0,8,8">
+                <Grid Margin="10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <TextBlock FontSize="18" FontWeight="DemiBold">
+                            <Run Text="Quản lý thẻ kho" />
+                            <Run Text="{Binding SelectedAreaStation}" />
+                        </TextBlock>
+                        <Button
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Right"
+                            Background="Transparent"
+                            Click="CloseAreaStationTagModal_OnClick"
+                            Style="{StaticResource FlatButton}">
+                            <iconPacks:PackIconMaterialDesign
+                                Width="12"
+                                Height="12"
+                                Foreground="{StaticResource DangerColor}"
+                                Kind="Close" />
+                        </Button>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="100" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox
+                                VerticalContentAlignment="Center"
+                                mah:ControlsHelper.CornerRadius="5"
+                                mah:TextBoxHelper.AutoWatermark="True"
+                                mah:TextBoxHelper.ClearTextButton="True"
+                                mah:TextBoxHelper.Watermark="Nhập tên tag"
+                                FontSize="14"
+                                Style="{StaticResource MahApps.Styles.TextBox}"
+                                Text="{Binding InputAreaStationTag}" />
+                            <Button
+                                Grid.Column="1"
+                                Margin="5,0"
+                                Click="AddAreaStationTag_OnClick"
+                                Style="{StaticResource FlatPrimaryButton}">
+                                Thêm tag
+                            </Button>
+                        </Grid>
+                        <TextBlock
+                            Grid.Row="1"
+                            Margin="0,5"
+                            FontSize="14"
+                            FontWeight="DemiBold"
+                            Text="Danh sách Tag" />
+                        <Border
+                            Grid.Row="2"
+                            Background="WhiteSmoke"
+                            BorderBrush="{StaticResource BorderColor}"
+                            BorderThickness="1"
+                            CornerRadius="5">
+                            <ScrollViewer>
+                                <ItemsControl Margin="5,5" ItemsSource="{Binding AreaStationTagDatasource}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type viewModel:AreaStationTagViewModel}">
+                                            <Grid Margin="0,0,0,5">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="45" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+                                                <StackPanel
+                                                    Grid.Column="1"
+                                                    HorizontalAlignment="Center"
+                                                    Orientation="Horizontal">
+                                                    <Button
+                                                        Margin="5,0,0,0"
+                                                        Background="Transparent"
+                                                        Click="EditAreaStationTagButton_OnClick"
+                                                        Style="{StaticResource FlatButton}">
+                                                        <iconPacks:PackIconMaterialDesign
+                                                            Width="12"
+                                                            Height="12"
+                                                            Foreground="{StaticResource PrimaryColor}"
+                                                            Kind="Edit" />
+                                                    </Button>
+                                                    <Button
+                                                        Margin="5,0,0,0"
+                                                        Background="Transparent"
+                                                        Click="RemoveAreaStationTagButton_OnClick"
+                                                        Style="{StaticResource FlatButton}">
+                                                        <iconPacks:PackIconMaterialDesign
+                                                            Width="12"
+                                                            Height="12"
+                                                            Foreground="{StaticResource DangerColor}"
+                                                            Kind="Delete" />
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+
+                        </Border>
+
+                    </Grid>
+
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid Grid.Column="0" Visibility="{Binding IsShowAreaStationTagChannel, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Grid
+                Background="Black"
+                MouseLeftButtonDown="AreaStationTagChannelModalBackDrop_OnMouseLeftButtonDown"
+                Opacity="0.15" />
+            <Border
+                Height="400"
+                VerticalAlignment="Top"
+                Background="White"
+                CornerRadius="0,0,8,8">
+                <Grid Margin="10,10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid>
+                        <TextBlock FontSize="18" FontWeight="DemiBold">
+                            <Run Text="Gán thẻ cho cam " />
+                            <Run Text="{Binding SelectedAreaStationChannel}" />
+                        </TextBlock>
+                        <Button
+                            Margin="5,0,0,0"
+                            HorizontalAlignment="Right"
+                            Background="Transparent"
+                            Click="CloseAreaStationTagChannelModal_OnClick"
+                            Style="{StaticResource FlatButton}">
+                            <iconPacks:PackIconMaterialDesign
+                                Width="12"
+                                Height="12"
+                                Foreground="{StaticResource DangerColor}"
+                                Kind="Close" />
+                        </Button>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock
+                            Margin="0,5"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            FontWeight="DemiBold"
+                            Text="Danh sách Tag" />
+                        <Button
+                            Width="50"
+                            Margin="0,5"
+                            HorizontalAlignment="Right"
+                            Click="AttachChannelAreaTag_OnClick"
+                            Style="{StaticResource FlatPrimaryButton}">
+                            Lưu
+                        </Button>
+                        <Border
+                            Grid.Row="1"
+                            Background="WhiteSmoke"
+                            BorderBrush="{StaticResource BorderColor}"
+                            BorderThickness="1"
+                            CornerRadius="5">
+                            <ScrollViewer>
+                                <ItemsControl Margin="5,5" ItemsSource="{Binding AreaStationTagDatasource}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type viewModel:AreaStationTagViewModel}">
+                                            <Grid Margin="0,0,0,5">
+                                                <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Style="{StaticResource CheckboxStyle}">
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </CheckBox>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,94 @@
+﻿<UserControl
+    x:Class="GDevice.Page.AccountPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:GDevice.Page"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewmodel="clr-namespace:GDevice.ViewModel"
+    d:DataContext="{d:DesignInstance Type=viewmodel:AccountPageViewModel,
+                                     IsDesignTimeCreatable=True}"
+    d:DesignHeight="768"
+    d:DesignWidth="1366"
+    Loaded="UserControl_Loaded"
+    mc:Ignorable="d">
+    <Grid Margin="10,10" Background="{DynamicResource MahApps.Brushes.ThemeBackground}">
+        <StackPanel
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Orientation="Vertical">
+            <GroupBox Header="Thông tin tài khoản">
+                <StackPanel>
+                    <StackPanel Margin="0,10" Orientation="Horizontal">
+                        <Image
+                            Width="200"
+                            Height="200"
+                            Source="{Binding Avatar}" />
+                        <StackPanel Margin="10,10">
+                            <StackPanel Orientation="Horizontal">
+                                <Label Width="120" Content="Họ và tên:" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding FullName}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Width="120" Content="Email:" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Email}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Width="120" Content="Số ĐT:" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Phone}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Width="120" Content="Ngày sinh:" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Dob}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Width="120" Content="Giới tính:" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Gender}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Label Width="120" Content="Kho:" />
+                                <TextBlock VerticalAlignment="Center" Text="{Binding StationName}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,10"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <!--<Button Background="#069255">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <iconPacks:PackIconFontAwesome Kind="KeySolid"  Width="12" Height="12" Margin="0,0,5,0" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#fff"/>
+                                <TextBlock FontSize="12" FontWeight="Normal" Text="Đổi mật khẩu" Foreground="#fff"/>
+                            </StackPanel>
+                        </Button>-->
+                        <Button
+                            Name="SignOut"
+                            Margin="5,0"
+                            Background="#c00"
+                            Click="SignOut_Click">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                <iconPacks:PackIconFontAwesome
+                                    Width="12"
+                                    Height="12"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="#fff"
+                                    Kind="SignOutAltSolid" />
+                                <TextBlock
+                                    FontSize="12"
+                                    FontWeight="Normal"
+                                    Foreground="#fff"
+                                    Text="Đăng xuất" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+
+            </GroupBox>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

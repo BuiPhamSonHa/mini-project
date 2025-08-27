@@ -1,0 +1,1210 @@
+﻿<mah:MetroWindow
+    x:Class="GDevice.Component.AddTagHcModal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="clr-namespace:GDevice.Converter"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:GDevice.Component"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Xác nhận gán thẻ"
+    Width="650"
+    Height="900"
+    Closing="MetroWindow_Closing"
+    Loaded="Window_Loaded"
+    ResizeMode="CanResize"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <SolidColorBrush x:Key="MyBrush" Color="Red" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="400" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="50" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="35" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                Margin="10,0"
+                VerticalAlignment="Center"
+                FontSize="16"
+                FontWeight="DemiBold">
+                Bước 1: Chọn khu vực vi phạm
+            </TextBlock>
+            <Grid Grid.Row="1" Margin="10,5">
+                <InkCanvas
+                    Name="CaptureImageInk"
+                    MouseDown="CaptureImageInk_MouseDown"
+                    MouseMove="CaptureImageInk_MouseMove">
+                    <InkCanvas.DefaultDrawingAttributes>
+                        <DrawingAttributes Width="2" Color="Red" />
+                    </InkCanvas.DefaultDrawingAttributes>
+                </InkCanvas>
+                <Grid x:Name="PlaybackContainer">
+                    <MediaElement
+                        Name="PlaybackVideo"
+                        MediaEnded="PlaybackVideo_MediaEnded"
+                        MediaOpened="PlaybackVideo_MediaOpened"
+                        ScrubbingEnabled="True"
+                        Stretch="Fill" />
+                    <Grid Margin="5,0" VerticalAlignment="Bottom">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border
+                            HorizontalAlignment="Left"
+                            Background="{StaticResource PrimaryColor}"
+                            CornerRadius="3">
+                            <StackPanel Margin="5,2" Orientation="Horizontal">
+                                <iconPacks:PackIconFontAwesome
+                                    Name="PlayButton"
+                                    Width="20"
+                                    Height="20"
+                                    VerticalAlignment="Center"
+                                    Cursor="Hand"
+                                    Foreground="White"
+                                    Kind="PlaySolid"
+                                    PreviewMouseLeftButtonDown="PlayButton_PreviewMouseLeftButtonDown"
+                                    Visibility="Collapsed" />
+                                <iconPacks:PackIconFontAwesome
+                                    Name="PauseButton"
+                                    Width="20"
+                                    Height="20"
+                                    VerticalAlignment="Center"
+                                    Cursor="Hand"
+                                    Foreground="White"
+                                    Kind="PauseSolid"
+                                    PreviewMouseLeftButtonDown="PauseButton_PreviewMouseLeftButtonDown"
+                                    Visibility="Collapsed" />
+                                <TextBlock
+                                    x:Name="PlaybackVideoInfo"
+                                    Margin="5,0,0,0"
+                                    FontSize="18"
+                                    Foreground="White"
+                                    Text="0:00" />
+                            </StackPanel>
+                        </Border>
+
+                        <Slider
+                            x:Name="playBackProgressBar"
+                            Grid.Row="1"
+                            IsSnapToTickEnabled="True"
+                            Maximum="30"
+                            Style="{StaticResource MahApps.Styles.Slider.Win10}"
+                            Thumb.DragCompleted="playBackProgressBar_DragCompleted"
+                            Thumb.DragStarted="playBackProgressBar_DragStarted"
+                            TickFrequency="1"
+                            ValueChanged="playBackProgressBar_ValueChanged" />
+                    </Grid>
+                </Grid>
+
+            </Grid>
+            <StackPanel
+                Name="InkToolbar"
+                Grid.Row="2"
+                Margin="0,5"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal">
+                <!--<controls:InkToolbar x:Name="inkToolbar" TargetInkCanvas="{x:Reference Name=CaptureImageInk}" />-->
+                <Button
+                    x:Name="TurnTextModeBtn"
+                    Width="60"
+                    Background="{StaticResource SecondaryColor}"
+                    Click="TurnAddTextBtn_Click"
+                    Foreground="{StaticResource PrimaryColor}"
+                    Style="{StaticResource FlatSecondaryButton}">
+                    <iconPacks:PackIconMaterialDesign Kind="TextFields" />
+                </Button>
+                <Button
+                    x:Name="TurnDrawingModeBtn"
+                    Width="60"
+                    Background="{StaticResource SecondaryColor}"
+                    Click="TurnFreeDrawingModeBtn_Click"
+                    Foreground="{StaticResource PrimaryColor}"
+                    Style="{StaticResource FlatSecondaryButton}">
+                    <iconPacks:PackIconMaterialDesign Kind="ModeEdit" />
+                </Button>
+                <Button
+                    x:Name="TurnAddShapeBtn"
+                    Width="60"
+                    Background="{StaticResource SecondaryColor}"
+                    Click="TurnAddShapeBtn_Click"
+                    Foreground="{StaticResource PrimaryColor}"
+                    Style="{StaticResource FlatSecondaryButton}">
+                    <iconPacks:PackIconMaterialDesign Kind="CropSquare" />
+                </Button>
+                <Button
+                    x:Name="RemoveAllDrawBtn"
+                    Width="50"
+                    Click="RemoveAllDrawBtn_Click"
+                    Style="{StaticResource FlatButton}"
+                    ToolTip="Xoá tất cả">
+                    <iconPacks:PackIconMaterialDesign Foreground="{StaticResource DangerColor}" Kind="Delete" />
+                </Button>
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1">
+            <ScrollViewer>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Name="fiveSRowDef" Height="150" />
+                        <RowDefinition Name="anNinhRowDef" Height="225" />
+                        <RowDefinition Name="noiQuyRowDef" Height="250" />
+                        <RowDefinition Name="taiXeRowDef" Height="250" />
+                        <RowDefinition Name="doiTacRowDef" Height="165" />
+                    </Grid.RowDefinitions>
+                    <Border BorderBrush="{StaticResource BorderColor}" BorderThickness="1">
+                        <TextBlock
+                            Margin="10,0"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            FontWeight="DemiBold">
+                            Bước 2: Chọn vấn đề vi phạm
+                        </TextBlock>
+                    </Border>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            FontWeight="DemiBold"
+                            Text="Vấn đề" />
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="0,0,25,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="16"
+                            FontWeight="DemiBold"
+                            Text="Vi phạm" />
+                    </Grid>
+                    <Grid Grid.Row="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="#DBDBDB" BorderThickness="0,0,0,1">
+                            <Grid Background="#F0F0F0">
+                                <TextBlock
+                                    Margin="10,0"
+                                    VerticalAlignment="Center"
+                                    FontWeight="DemiBold"
+                                    Text="5S" />
+                                <Grid
+                                    Width="40"
+                                    Height="30"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    Cursor="Hand"
+                                    PreviewMouseLeftButtonDown="Grid_PreviewMouseLeftButtonDown"
+                                    Tag="5s"
+                                    ToolTip="Mở rộng/ Thu nhỏ">
+                                    <iconPacks:PackIconFontAwesome
+                                        Name="fiveIcon"
+                                        Width="10"
+                                        Height="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Kind="CaretDownSolid" />
+                                </Grid>
+
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="1" Margin="10,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Công cụ dụng cụ, thiết bị thừa, hàng hóa cần thanh lý không xử lý đúng quy định" />
+                                <CheckBox
+                                    Name="CheckboxFive1"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="5s_1"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Layout khu vực hàng hóa, lối đi không rõ ràng, không phân loại/dán nhãn mica từng khu vực" />
+                                <CheckBox
+                                    Name="CheckboxFive2"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="5s_2"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Hàng hóa/CCDC/Đồ cá nhân để vị trí sai quy định" />
+                                <CheckBox
+                                    Name="CheckboxFive3"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="5s_3"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Sử dụng tài sản/CCDC không đúng mục đích" />
+                                <CheckBox
+                                    Name="CheckboxFive4"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="5s_4"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Sàn nhà/Trần nhà/CCDC/Thiết bị bẩn, nhiều rác, vết giấy in nhiệt" />
+                                <CheckBox
+                                    Name="CheckboxFive5"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="5s_5"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+
+                        </Grid>
+                    </Grid>
+                    <Grid Grid.Row="3">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="#DBDBDB" BorderThickness="0,0,0,1">
+                            <Grid Background="#F0F0F0">
+                                <TextBlock
+                                    Margin="10,0"
+                                    VerticalAlignment="Center"
+                                    FontWeight="DemiBold"
+                                    Text="An Ninh" />
+                                <Grid
+                                    Width="40"
+                                    Height="30"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    Cursor="Hand"
+                                    PreviewMouseLeftButtonDown="Grid_PreviewMouseLeftButtonDown"
+                                    Tag="an_ninh"
+                                    ToolTip="Mở rộng/ Thu nhỏ">
+                                    <iconPacks:PackIconFontAwesome
+                                        Name="anNinhIcon"
+                                        Width="10"
+                                        Height="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Kind="CaretDownSolid" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="1" Margin="10,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Gian lận/Trộm cắp tài sản, hàng hóa trong kho" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh6"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_1"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Sử dụng chất cấm trong công ty" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh7"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_2"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Gây gổ, đánh nhau, tụ tập gây mất trật tự (Đánh bài) trong khuôn viên công ty" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh8"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_3"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Mang vũ khí, các đồ vật dễ gây cháy nổ vào kho" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh9"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_4"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Quay phim, chụp ảnh, phán tán hình ảnh khi chưa được cho phép" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh10"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_5"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Dẫn người lạ vào kho khi chưa được cho phép" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh11"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_6"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Tổ chức nấu nướng tại kho" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh12"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_7"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Hút thuốc, sử dụng chất kích thích trong kho" />
+                                <CheckBox
+                                    Name="CheckboxAnNinh13"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="security_8"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+
+                        </Grid>
+                    </Grid>
+
+                    <Grid Grid.Row="4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="#DBDBDB" BorderThickness="0,0,0,1">
+                            <Grid Background="#F0F0F0">
+                                <TextBlock
+                                    Margin="10,0"
+                                    VerticalAlignment="Center"
+                                    FontWeight="DemiBold"
+                                    Text="Nội quy chung (Áp dụng với mọi đối tượng)" />
+                                <Grid
+                                    Width="40"
+                                    Height="30"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    Cursor="Hand"
+                                    PreviewMouseLeftButtonDown="Grid_PreviewMouseLeftButtonDown"
+                                    Tag="noi_quy_chung"
+                                    ToolTip="Mở rộng/ Thu nhỏ">
+                                    <iconPacks:PackIconFontAwesome
+                                        Name="noiQuyIcon"
+                                        Width="10"
+                                        Height="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Kind="CaretDownSolid" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="1" Margin="10,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Tự ý bán tài sản công ty" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy14"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_1"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Quăng ném, tác động tiêu cực lên hàng hóa/CCDC (Làm vỡ, dẫm, đạp, để hàng hóa nơi ẩm ướt,..)" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy15"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_2"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Đi trên lego" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy16"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_3"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Đóng/mở cửa không đúng thời gian quy định/Ra khỏi kho không có sự đồng ý của Quản lý" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy17"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_4"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Không tuân thủ quy định kiểm tra an ninh, luồng an ninh" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy18"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_5"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Mang các vật dụng khác ngoài danh sách được mang vào kho" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy19"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_6"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Không tuân thủ thời gian làm việc theo quy định (Đi muộn, về sớm, ngủ trong giờ làm việc,..)" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy20"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_7"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Làm việc riêng, sử dụng điện thoại cho mục đích cá nhân trong giờ làm việc" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy21"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_8"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Đồng phục/tác phong/lời nói không chuẩn mực" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy22"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_9"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="9">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Để xe sai vị trí trong khung giờ vận hành" />
+                                <CheckBox
+                                    Name="CheckboxNoiQuy23"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="rule_10"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                        </Grid>
+                    </Grid>
+                    <Grid Grid.Row="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="#DBDBDB" BorderThickness="0,0,0,1">
+                            <Grid Background="#F0F0F0">
+                                <TextBlock
+                                    Margin="10,0"
+                                    VerticalAlignment="Center"
+                                    FontWeight="DemiBold"
+                                    Text="Tài xế" />
+                                <Grid
+                                    Width="40"
+                                    Height="30"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    Cursor="Hand"
+                                    PreviewMouseLeftButtonDown="Grid_PreviewMouseLeftButtonDown"
+                                    Tag="tai_xe"
+                                    ToolTip="Mở rộng/ Thu nhỏ">
+                                    <iconPacks:PackIconFontAwesome
+                                        Name="taiXeIcon"
+                                        Width="10"
+                                        Height="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Kind="CaretDownSolid" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="1" Margin="10,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Chở hàng/người ngoài, sử dụng xe vào mục đích riêng" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe24"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_1"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Quăng ném, tác động tiêu cực lên hàng hóa/CCDC (Làm vỡ, dẫm, đạp, để hàng hóa nơi ẩm ướt,..)" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe25"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_2"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Lái xe tự chốt, trữ seal, tự ý lấy hàng ra khỏi kho" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe26"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_3"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Mang các vật dụng khác ngoài danh sách cho phép vào cabin xe tải" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe27"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_4"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Tụ tập, sử dụng chất kích thích trong cabin xe tải" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe28"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_5"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Làm việc riêng (Call video, xem điện thoại,...) khi lái xe" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe29"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_6"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Thay đổi cấu trúc xe" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe30"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_7"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="7">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Không tham gia lên xuống tải cùng XLHH" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe31"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_8"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Cabin, thùng xe không đạt 5S" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe32"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_9"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="9">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Đồng phục không đúng quy định" />
+                                <CheckBox
+                                    Name="CheckboxTaiXe33"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="driver_10"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                        </Grid>
+                    </Grid>
+                    <Grid Grid.Row="6">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border BorderBrush="#DBDBDB" BorderThickness="0,0,0,1">
+                            <Grid Background="#F0F0F0">
+                                <TextBlock
+                                    Margin="10,0"
+                                    VerticalAlignment="Center"
+                                    FontWeight="DemiBold"
+                                    Text="Đối tác" />
+                                <Grid
+                                    Width="40"
+                                    Height="30"
+                                    Margin="0,0,5,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    Cursor="Hand"
+                                    PreviewMouseLeftButtonDown="Grid_PreviewMouseLeftButtonDown"
+                                    Tag="doi_tac"
+                                    ToolTip="Mở rộng/ Thu nhỏ">
+                                    <iconPacks:PackIconFontAwesome
+                                        Name="doiTacIcon"
+                                        Width="10"
+                                        Height="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Kind="CaretDownSolid" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="1" Margin="10,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Cho người lạ vào kho khi chưa được cho phép" />
+                                <CheckBox
+                                    Name="CheckboxDoiTac34"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="partner_1"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Không tuân thủ quy định kiểm tra an ninh, luồng an ninh" />
+                                <CheckBox
+                                    Name="CheckboxDoiTac35"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="partner_2"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Không tuân thủ thời gian làm việc theo quy định (Đi muộn, về sớm, ngủ trong giờ làm việc, bỏ trống vị trí trực..)" />
+                                <CheckBox
+                                    Name="CheckboxDoiTac36"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="partner_3"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Đồng phục không đúng quy định" />
+                                <CheckBox
+                                    Name="CheckboxDoiTac37"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="partner_4"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Làm việc riêng, sử dụng điện thoại cho mục đích cá nhân trong giờ làm việc" />
+                                <CheckBox
+                                    Name="CheckboxDoiTac38"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="partner_5"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                            <Grid Grid.Row="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center"
+                                    Text="Sàn nhà/Trần nhà/CCDC/Thiết bị bẩn, nhiều rác, vết giấy in nhiệt" />
+                                <CheckBox
+                                    Name="CheckboxDoiTac39"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    mah:CheckBoxHelper.CheckCornerRadius="50"
+                                    Checked="CheckBox_Checked"
+                                    Tag="partner_6"
+                                    Unchecked="Checkbox_OnUnchecked" />
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+        <Grid Grid.Row="2" Margin="0,10">
+            <Button
+                Name="ConfirmButton"
+                Width="300"
+                Click="ConfirmButton_OnClick"
+                IsEnabled="False"
+                Style="{StaticResource FlatPrimaryButton}">
+                Xác nhận
+            </Button>
+        </Grid>
+    </Grid>
+</mah:MetroWindow>

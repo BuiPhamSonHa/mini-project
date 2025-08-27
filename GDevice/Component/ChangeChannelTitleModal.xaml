@@ -1,0 +1,79 @@
+﻿<Window
+    x:Class="GDevice.Component.ChangeChannelTitleModal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:GDevice.Component"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="GHTK Camera - Thông tin kênh"
+    Width="400"
+    Height="350"
+    Closing="MetroWindow_Closing"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+    <StackPanel
+        Margin="5,15"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center">
+        <TextBlock
+            Margin="0,0,0,35"
+            FontSize="20"
+            FontWeight="DemiBold"
+            Text="Xác nhận đổi tên kênh ?" />
+        <StackPanel Margin="0,5" Orientation="Horizontal">
+            <TextBlock
+                Width="100"
+                VerticalAlignment="Center"
+                Text="Tỉnh/TP" />
+            <TextBlock Name="ProvinceTxt" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Margin="0,5" Orientation="Horizontal">
+            <TextBlock
+                Width="100"
+                VerticalAlignment="Center"
+                Text="Kho" />
+            <TextBlock Name="StationTxt" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Margin="0,5" Orientation="Horizontal">
+            <TextBlock
+                Width="100"
+                VerticalAlignment="Center"
+                Text="Đầu thu" />
+            <TextBlock Name="DvrTxt" VerticalAlignment="Center" />
+        </StackPanel>
+        <StackPanel
+            Margin="0,5"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <TextBlock
+                Width="100"
+                VerticalAlignment="Center"
+                Text="Tên kênh" />
+            <TextBox
+                Name="ChannelNameTxt"
+                Width="200"
+                Height="30"
+                mah:ControlsHelper.CornerRadius="3"
+                mah:TextBoxHelper.Watermark="Nhập tên kênh" />
+        </StackPanel>
+        <StackPanel Margin="0,5" HorizontalAlignment="Center">
+            <TextBlock x:Name="ResultMessageTxt" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel
+            Margin="0,5"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="ConfirmButton"
+                Margin="0,0,5,0"
+                Click="ConfirmButton_Click"
+                Content="Xác nhận" />
+            <Button
+                x:Name="BackButton"
+                Click="BackButton_Click"
+                Content="Quay lại" />
+        </StackPanel>
+    </StackPanel>
+</Window>

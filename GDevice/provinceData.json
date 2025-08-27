@@ -1,0 +1,317 @@
+﻿[
+  {
+    "ProvinceId": "1",
+    "ProvinceName": "Hà Nội",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "126",
+    "ProvinceName": "TP Hồ Chí Minh",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "129",
+    "ProvinceName": "Đà Nẵng",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "130",
+    "ProvinceName": "Sơn La",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "132",
+    "ProvinceName": "Yên Bái",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "134",
+    "ProvinceName": "Lạng Sơn",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "135",
+    "ProvinceName": "Hải Phòng",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "137",
+    "ProvinceName": "Tuyên Quang",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "143",
+    "ProvinceName": "Quảng Trị",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "144",
+    "ProvinceName": "Bắc Giang",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "805",
+    "ProvinceName": "Hải Dương",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "806",
+    "ProvinceName": "Cần Thơ",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "807",
+    "ProvinceName": "Hà Nam",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "808",
+    "ProvinceName": "Lào Cai",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "811",
+    "ProvinceName": "Nam Định",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "812",
+    "ProvinceName": "Bình Thuận",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "816",
+    "ProvinceName": "Hưng Yên",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "818",
+    "ProvinceName": "Quảng Bình",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "819",
+    "ProvinceName": "Quảng Ninh",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "821",
+    "ProvinceName": "Nghệ An",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "823",
+    "ProvinceName": "Đồng Nai",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "824",
+    "ProvinceName": "Tiền Giang",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "826",
+    "ProvinceName": "Bình Định",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "827",
+    "ProvinceName": "Vĩnh Phúc",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "830",
+    "ProvinceName": "Hà Giang",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "831",
+    "ProvinceName": "Khánh Hòa",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "833",
+    "ProvinceName": "An Giang",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "834",
+    "ProvinceName": "Bà Rịa - Vũng Tàu",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "835",
+    "ProvinceName": "Bắc Kạn",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "836",
+    "ProvinceName": "Bạc Liêu",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "837",
+    "ProvinceName": "Bắc Ninh",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "838",
+    "ProvinceName": "Bến Tre",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "839",
+    "ProvinceName": "Bình Dương",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "840",
+    "ProvinceName": "Bình Phước",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "841",
+    "ProvinceName": "Cà Mau",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "842",
+    "ProvinceName": "Cao Bằng",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "843",
+    "ProvinceName": "Đắk Lắk",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "844",
+    "ProvinceName": "Đắk Nông",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "845",
+    "ProvinceName": "Điện Biên",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "846",
+    "ProvinceName": "Đồng Tháp",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "847",
+    "ProvinceName": "Gia Lai",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "848",
+    "ProvinceName": "Hà Tĩnh",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "849",
+    "ProvinceName": "Hậu Giang",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "850",
+    "ProvinceName": "Hòa Bình",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "851",
+    "ProvinceName": "Kiên Giang",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "852",
+    "ProvinceName": "Kon Tum",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "853",
+    "ProvinceName": "Lai Châu",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "854",
+    "ProvinceName": "Lâm Đồng",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "855",
+    "ProvinceName": "Long An",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "856",
+    "ProvinceName": "Ninh Bình",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "857",
+    "ProvinceName": "Ninh Thuận",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "858",
+    "ProvinceName": "Phú Thọ",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "859",
+    "ProvinceName": "Quảng Nam",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "860",
+    "ProvinceName": "Quảng Ngãi",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "861",
+    "ProvinceName": "Sóc Trăng",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "862",
+    "ProvinceName": "Tây Ninh",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "863",
+    "ProvinceName": "Thái Bình",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "864",
+    "ProvinceName": "Thái Nguyên",
+    "Region": "RegionType.MIEN_BAC"
+  },
+  {
+    "ProvinceId": "865",
+    "ProvinceName": "Thanh Hóa",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "866",
+    "ProvinceName": "Thừa Thiên Huế",
+    "Region": "RegionType.Mien_Trung"
+  },
+  {
+    "ProvinceId": "867",
+    "ProvinceName": "Trà Vinh",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "868",
+    "ProvinceName": "Vĩnh Long",
+    "Region": "RegionType.Mien_Nam"
+  },
+  {
+    "ProvinceId": "869",
+    "ProvinceName": "Phú Yên",
+    "Region": "RegionType.Mien_Trung"
+  }
+]
